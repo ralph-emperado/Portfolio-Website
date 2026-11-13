@@ -4,7 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ralph Emperado | Portfolio</title>
-<meta name="description" content="Placeholder meta description for the home page.">
+<meta name="description" content="Ralph Emperado, GoHighLevel specialist with 2+ years of experience, plus AI and workflow automation and social media management for service businesses in the US, UK and Australia.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ralph Emperado">
+<meta property="og:title" content="Ralph Emperado | GoHighLevel Specialist, AI &amp; Workflow Automation">
+<meta property="og:description" content="Ralph Emperado, GoHighLevel specialist with 2+ years of experience, plus AI and workflow automation and social media management for service businesses in the US, UK and Australia.">
 <link rel="icon" href="assets/img/logo.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
@@ -17,6 +21,7 @@
   .hello{font-size:clamp(26px,3vw,40px);font-weight:800;font-style:italic;letter-spacing:-.02em}
   .name{font-size:clamp(48px,7vw,96px);font-weight:900;line-height:.92;letter-spacing:-.04em;text-transform:uppercase;margin:4px 0 14px}
   .role{font-size:clamp(13px,1.3vw,17px);font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--cta)}
+  .role .nw{white-space:nowrap}
   .lead{margin-top:16px;font-size:clamp(16px,1.5vw,19px);font-weight:700;line-height:1.4;max-width:560px}
   .home .sub{margin-top:8px;line-height:1.65}
   .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
@@ -41,18 +46,19 @@
   /* fallback photo with a baked-in background: crop in and fade every edge so no box shows */
   .portrait.no-cutout img{object-fit:cover;object-position:50% 20%;filter:none;
     mask-image:radial-gradient(ellipse 58% 72% at 50% 42%,#000 55%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 58% 72% at 50% 42%,#000 55%,transparent 100%)}
-  .stats{position:relative;width:100%;display:flex;align-items:center;justify-content:center;gap:clamp(14px,2.4vw,34px);flex-wrap:wrap;margin-top:6px;padding-top:16px;border-top:1px solid var(--line)}
-  .stat{text-align:center}
-  .stat + .stat{padding-left:clamp(14px,2.4vw,34px);border-left:1px solid var(--line)}
-  .stats b{display:block;font-size:clamp(32px,3.4vw,48px);font-weight:900;line-height:1;color:var(--cta)}
-  .stats span{font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--faint);text-transform:uppercase}
+  .stats{position:relative;width:100%;display:grid;grid-template-columns:repeat(4,1fr);align-items:start;margin-top:6px;padding-top:16px;border-top:1px solid var(--line)}
+  .stat{text-align:center;padding:0 clamp(6px,1vw,14px)}
+  .stat + .stat{border-left:1px solid var(--line)}
+  .stats b{display:block;font-size:clamp(28px,2.8vw,42px);font-weight:900;line-height:1;color:var(--cta)}
+  .stats span{display:block;margin-top:8px;font-size:10px;font-weight:700;line-height:1.45;letter-spacing:.1em;color:var(--faint);text-transform:uppercase}
   .extras{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:16px}
   .social{display:flex;gap:8px}
   .social a{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:11px;font-weight:800;color:var(--muted)}
   .social a:hover{color:#fff;border-color:rgba(255,255,255,.3)}
   @media (max-width:1100px){.home{grid-template-columns:1fr 1fr}}
   @media (max-width:760px){.home{grid-template-columns:1fr}.visual{order:-1}.portrait{height:440px}.bigword{display:none}
-    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0}.stat + .stat{padding-left:0}.stats b{font-size:30px}.stats span{font-size:9px;letter-spacing:.08em}}
+    .stats{grid-template-columns:repeat(2,1fr);row-gap:18px}.stats b{font-size:30px}.stats span{font-size:9px;letter-spacing:.08em}
+    .stat + .stat{border-left:0}.stat:nth-child(even){border-left:1px solid var(--line)}.stat:nth-child(n+3){padding-top:18px;border-top:1px solid var(--line)}}
 </style>
 </head>
 <body data-page="home">
@@ -63,9 +69,9 @@
       <span class="avail rise"><i></i>Available for projects</span>
       <p class="hello rise d1">Hello, I'm</p>
       <h1 class="name rise d1">Ralph<br>Emperado</h1>
-      <p class="role rise d2">AI &amp; Workflow Specialist and GHL Specialist</p>
+      <p class="role rise d2"><span class="nw">GoHighLevel Specialist |</span> <span class="nw">AI &amp; Workflow Automation |</span> <span class="nw">Social Media Management</span></p>
       <p class="lead rise d2">I automate the busywork so you can focus on your business.</p>
-      <p class="sub rise d2">I build AI and workflow automations that eliminate repetitive daily tasks, manage and maintain your GoHighLevel CRM and systems, and create or redesign websites that work as hard as you do.</p>
+      <p class="sub rise d2">With 2+ years in GoHighLevel, 2 years in AI and workflow automation, and 3+ years in social media management, I help service businesses in the US, UK and Australia capture more leads, follow up faster and stay active online.</p>
       <div class="ctas rise d3">
         <a class="btn btn-p btn-caps" href="contact.html#book">Book a Free Consultation →</a>
         <a class="btn btn-g btn-caps" href="portfolio.html">See What I&#39;ve Built</a>
@@ -80,9 +86,10 @@
       <!-- Uses headshot-cutout.png (transparent background) when present; falls back to the regular headshot. -->
       <div class="portrait rise d2"><img src="assets/img/headshot-cutout.png" alt="Portrait of Ralph Emperado" onerror="this.onerror=null;this.src='assets/img/headshot.jpg';this.parentElement.classList.add('no-cutout')"></div>
       <div class="stats rise d3">
-        <div class="stat"><b>3+</b><span>Years experience</span></div>
-        <div class="stat"><b>5+</b><span>Projects completed</span></div>
-        <div class="stat"><b>5+</b><span>Clients satisfied</span></div>
+        <div class="stat"><b>2+</b><span>Years in GoHighLevel</span></div>
+        <div class="stat"><b>2</b><span>Years in AI &amp; Workflow Automation</span></div>
+        <div class="stat"><b>3+</b><span>Years in Social Media Management</span></div>
+        <div class="stat"><b>10+</b><span>Clients served</span></div>
       </div>
       <div class="extras rise d4">
         <a class="btn btn-p" href="credentials.html">Certificates &amp; Badges</a>
