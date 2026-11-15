@@ -139,7 +139,13 @@
     {tool:'n8n',img:W+'n8n-linkedin-leads-scraper.png',t:'LinkedIn Leads Scraping & Enrichment Engine',
       short:'A 66-node, self-healing pipeline that turns one form submission into an AI-summarized LinkedIn profile.',
       full:"A full-scale, self-healing lead generation and enrichment pipeline spanning 66 nodes and 6+ integrated services (Apollo.io, LinkedIn via RapidAPI with an Apify fallback, OpenAI, and Google Sheets). New leads captured from a form are pushed into Apollo.io, then the pipeline extracts and validates each lead's LinkedIn username and email address, pulls their LinkedIn profile and latest posts, and uses AI to generate profile and activity summaries. Failed or invalid rows are automatically reset and retried, and once a lead is fully enriched it's appended to a final leads database — turning a single form submission into a complete, AI-summarized LinkedIn profile with zero manual research.",
-      more:['Apollo.io','OpenAI','Apify','Google Sheets'],facts:[['66','nodes'],['6+','integrated services'],['Self-healing','retries']]}
+      more:['Apollo.io','OpenAI','Apify','Google Sheets'],facts:[['66','nodes'],['6+','integrated services'],['Self-healing','retries']]},
+    {tool:'GoHighLevel',img:W+'ghl-form-routing-interact-well-care.png',t:'Contact Form Routing by Inquiry Category',
+      short:'Sends each Talk With Us submission down the right path based on the category the visitor picks.',
+      full:"Built for the Talk With Us form on interactwellcare.com. When someone submits the form, the workflow reads the category they chose (protecting their brain health, caring for someone, leading a care organization, planning an event, or none of these) and routes them down a matching path. Each path tags the contact, sends the right guide or confirmation email, and notifies the team of the new inquiry, and each category takes the visitor to its own thank-you page. Every person gets a relevant response without being asked for private health details.",more:[]},
+    {tool:'GoHighLevel',img:W+'ghl-abandoned-checkout-7-day.png',t:'7-Day Abandoned Checkout Tracking',
+      short:'Tags unfinished checkouts, checks payment daily for 7 days, and alerts the team if it never completes.',
+      full:"Starts when someone submits the order form for a membership product. The contact is tagged as an abandoned checkout, then the workflow waits 24 hours and checks whether payment went through, and repeats the check every day for 7 days. As soon as a payment succeeds the contact leaves the workflow, and if the checkout is still unpaid on Day 7 an internal notification goes to the team so they can follow up personally.",more:[]}
   ];
 
   // Websites and pages open the live site. Fields: t, u (shown), href (link + screenshot), tool, d
@@ -260,8 +266,10 @@
     Graphics:graphics.map(gfxTile),
     Videos:videos.map(vidTile)
   };
-  // Graphics, then videos, always come last in All so websites and workflows are seen first.
-  groups.All=[...groups.Websites,...groups.Automations,...groups.Pages,...groups.Graphics,...groups.Videos];
+  // In All: GoHighLevel automations lead, then websites, the other automations and pages; graphics, then videos, come last.
+  const isGHL=i=>automations[i].tool==='GoHighLevel';
+  const autoTiles=automations.map(autoTile);
+  groups.All=[...autoTiles.filter((_,i)=>isGHL(i)),...groups.Websites,...autoTiles.filter((_,i)=>!isGHL(i)),...groups.Pages,...groups.Graphics,...groups.Videos];
   const order=['All','Automations','Websites','Pages','Graphics','Videos'];
 
   const G=document.getElementById('grid'),F=document.getElementById('filters');
