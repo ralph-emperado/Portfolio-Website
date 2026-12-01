@@ -68,18 +68,24 @@
   .sheet{position:relative;width:min(1100px,100%);max-height:calc(100vh - 48px);overflow:auto;border-radius:20px;border:1px solid rgba(var(--accent-rgb),.4);background:#0f0b1a;box-shadow:0 30px 90px rgba(0,0,0,.6)}
   .sheet .img{background:#0c0915;display:grid;place-items:center;padding:16px;border-bottom:1px solid var(--line)}
   .sheet .img img{max-width:100%;max-height:60vh;object-fit:contain}
-  .sheet .txt{padding:24px 28px 28px}
+  .sheet .img.scroll{display:block;max-height:60vh;overflow:auto;text-align:center}
+  .sheet .img.scroll img{display:inline-block;max-height:none;vertical-align:top}
+  .sheet>.txt{padding:24px 28px 28px}
   .sheet h3{font-size:clamp(20px,2.4vw,26px);font-weight:900;text-transform:uppercase;line-height:1.15;margin:12px 0 10px}
   .sheet p{font-size:15px;color:var(--muted);line-height:1.7}
   .x{position:sticky;top:12px;float:right;margin:12px 12px -54px 0;z-index:2;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(8,6,14,.85);color:#fff;font-size:22px;line-height:1;cursor:pointer}
   .x:hover{background:var(--accent)}
+  .sheet code{font-family:ui-monospace,monospace;font-size:.92em;padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.07);border:1px solid var(--line);color:#fff;white-space:nowrap}
+  #m-extra h4{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--cta);margin:20px 0 10px}
+  #m-extra ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px;line-height:1.6;color:var(--muted)}
+  #m-extra p{margin-top:16px}#m-extra b{color:#fff}
   .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
   .facts span{font-size:12px;font-weight:700;padding:6px 12px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
   .facts b{color:var(--cta)}
   body.lock{overflow:hidden}
 
   @media (max-width:1100px){.grid{grid-template-columns:repeat(2,1fr)}}
-  @media (max-width:640px){.grid{grid-template-columns:1fr}.sheet .txt{padding:20px}}
+  @media (max-width:640px){.grid{grid-template-columns:1fr}.sheet>.txt{padding:20px}}
 </style>
 </head>
 <body data-page="work">
@@ -106,7 +112,7 @@
   <div class="sheet">
     <button class="x" type="button" aria-label="Close">×</button>
     <div class="img"><img id="m-img" alt=""><video id="m-vid" controls playsinline preload="none" style="display:none"></video></div>
-    <div class="txt"><div class="pills" id="m-pills"></div><h3 id="m-title"></h3><div class="facts" id="m-facts"></div><p id="m-desc" style="margin-top:12px"></p></div>
+    <div class="txt"><div class="pills" id="m-pills"></div><h3 id="m-title"></h3><div class="facts" id="m-facts"></div><p id="m-desc" style="margin-top:12px"></p><div id="m-extra"></div></div>
   </div>
 </div>
 
@@ -114,7 +120,7 @@
 <script>
   // Tool logos come from each tool's favicon.
   const D={Zapier:'zapier.com',n8n:'n8n.io',Pipedrive:'pipedrive.com',Gmail:'gmail.com',OpenAI:'openai.com','Google Sheets':'sheets.google.com',
-    'Apollo.io':'apollo.io',Apify:'apify.com',WordPress:'wordpress.org',GoHighLevel:'gohighlevel.com'};
+    'Apollo.io':'apollo.io',Apify:'apify.com',WordPress:'wordpress.org',GoHighLevel:'gohighlevel.com',Telegram:'telegram.org'};
   const W='assets/img/work/';
   // Live sites use a WordPress mShots snapshot as the tile background.
   const shotOf=url=>'https://s.wordpress.com/mshots/v1/'+encodeURIComponent(url)+'?w=1280';
@@ -140,12 +146,45 @@
       short:'A 66-node, self-healing pipeline that turns one form submission into an AI-summarized LinkedIn profile.',
       full:"A full-scale, self-healing lead generation and enrichment pipeline spanning 66 nodes and 6+ integrated services (Apollo.io, LinkedIn via RapidAPI with an Apify fallback, OpenAI, and Google Sheets). New leads captured from a form are pushed into Apollo.io, then the pipeline extracts and validates each lead's LinkedIn username and email address, pulls their LinkedIn profile and latest posts, and uses AI to generate profile and activity summaries. Failed or invalid rows are automatically reset and retried, and once a lead is fully enriched it's appended to a final leads database — turning a single form submission into a complete, AI-summarized LinkedIn profile with zero manual research.",
       more:['Apollo.io','OpenAI','Apify','Google Sheets'],facts:[['66','nodes'],['6+','integrated services'],['Self-healing','retries']]},
-    {tool:'GoHighLevel',img:W+'ghl-form-routing-interact-well-care.png',t:'Contact Form Routing by Inquiry Category',
-      short:'Sends each Talk With Us submission down the right path based on the category the visitor picks.',
-      full:"Built for the Talk With Us form on interactwellcare.com. When someone submits the form, the workflow reads the category they chose (protecting their brain health, caring for someone, leading a care organization, planning an event, or none of these) and routes them down a matching path. Each path tags the contact, sends the right guide or confirmation email, and notifies the team of the new inquiry, and each category takes the visitor to its own thank-you page. Every person gets a relevant response without being asked for private health details.",more:[]},
+    // tags (optional) show as text pills in the pop-up
+    {tool:'GoHighLevel',img:W+'ghl-card-1-checkout-abandonment-detection.jpg',t:'Checkout Abandonment Detection',
+      short:'Spots buyers who drop off at checkout',
+      full:"This workflow starts when someone opts in on the checkout page. It waits an hour and checks whether they've paid. If they haven't, it tags them as an abandoned checkout and hands them off to the recovery sequence. Buyers are filtered out automatically.",
+      tags:['Workflows','Funnels','Conditional Logic'],more:[]},
+    {tool:'GoHighLevel',img:W+'ghl-card-2-abandoned-checkout-recovery.jpg',t:'7-Day Abandoned Checkout Recovery',
+      short:'Recovers lost sales on autopilot',
+      full:"This sequence sends recovery emails at 1 hour, Day 1, Day 3 and Day 6. Before every email it checks whether the contact has bought and exits them as soon as they have. It also moves their pipeline opportunity from Abandoned to Final Follow-up and tags cold leads after 7 days.",
+      tags:['Email Automation','Pipelines','Sales Recovery'],more:[]},
+    {tool:'GoHighLevel',img:W+'ghl-card-3-purchase-to-course-access.jpg',t:'Purchase to Course Access',
+      short:'Instant onboarding after payment',
+      full:"Once a payment comes in, this workflow grants course access in GHL Memberships and tags the new member. It also clears their abandoned and cold tags. Recovered sales are marked as Recovered in the pipeline, and new buyers get a New Purchase opportunity.",
+      tags:['Memberships','Stripe','Pipelines'],more:[]},
+    {tool:'GoHighLevel',img:W+'ghl-card-4-purchase-source-attribution.jpg',t:'Purchase Source Attribution',
+      short:'Shows which sales came from ads',
+      full:"On every purchase, this reads the buyer's first-touch UTM medium and tags them as either paid ads or organic. That gives the client clear revenue attribution without manual reporting.",
+      tags:['UTM Tracking','Attribution','Reporting'],more:[]},
+    {tool:'GoHighLevel',img:W+'ghl-card-5-refund-handling.jpg',t:'Refund Handling',
+      short:'Keeps records accurate when a refund happens',
+      full:"When a refund comes through, this confirms the contact was a buyer and tags them as refunded. It removes their attribution tags and updates their pipeline opportunity. It also notifies the team to log the refund in their tracker.",
+      tags:['Payments','Internal Notifications','Data Hygiene'],more:[]},
+    {tool:'GoHighLevel',img:W+'ghl-card-6-lead-magnet-discount-funnel.jpg',t:'Lead Magnet Discount Funnel',
+      short:'Turns assessment leads into buyers',
+      full:"After someone completes the Brain Health Wheel assessment, this emails non-customers a 10% discount code. Two days later it checks whether they've bought. If they haven't, it sends a reminder email.",
+      tags:['Lead Magnets','Email Nurture','Conversion'],more:[]},
+    {tool:'GoHighLevel',img:W+'ghl-card-7-inquiry-form-routing.jpg',t:'Inquiry Form Routing',
+      short:'Gives each inquiry a tailored response',
+      full:'This sorts "Talk With Us" submissions into five audience paths: brain health, caregivers, care organizations, events and general inquiries. Each path tags the contact and sends a guide email written for that audience. Every path also alerts the team, so no inquiry gets missed. It has handled 34 inquiries so far.',
+      tags:['Lead Routing','Segmentation','Forms'],more:[]},
     {tool:'GoHighLevel',img:W+'ghl-abandoned-checkout-7-day.png',t:'7-Day Abandoned Checkout Tracking',
       short:'Tags unfinished checkouts, checks payment daily for 7 days, and alerts the team if it never completes.',
-      full:"Starts when someone submits the order form for a membership product. The contact is tagged as an abandoned checkout, then the workflow waits 24 hours and checks whether payment went through, and repeats the check every day for 7 days. As soon as a payment succeeds the contact leaves the workflow, and if the checkout is still unpaid on Day 7 an internal notification goes to the team so they can follow up personally.",more:[]}
+      full:"Starts when someone submits the order form for a membership product. The contact is tagged as an abandoned checkout, then the workflow waits 24 hours and checks whether payment went through, and repeats the check every day for 7 days. As soon as a payment succeeds the contact leaves the workflow, and if the checkout is still unpaid on Day 7 an internal notification goes to the team so they can follow up personally.",more:[]},
+    // features (optional list) and builtFor (optional line) show in the pop-up; `backticks` render as commands
+    {tool:'n8n',img:W+'n8n-stockbot-telegram-inventory.png',t:'StockBot: Telegram Inventory Bot',
+      short:'A Telegram bot that tracks inventory in Google Sheets. Staff log stock in and out by chat, and owners get low-stock alerts and a daily report. Built with n8n.',
+      full:'A Telegram bot that lets small business teams track their stock in chat. Staff send quick commands like `/in flour 10` or `/out eggs 2`. Every change updates a Google Sheet and is logged with who made it and why. No app to install and no spreadsheet to edit by hand.',
+      features:['Stock in, stock out, adjustments and full change history','Owner and staff roles, so only owners can add, adjust or remove items','Automatic low-stock alerts sent to owners','Daily owner report with total stock value and a reorder list','Waste and spoilage tracking (used, sold, waste, expired, damaged)','Reusable template: set up for a new business in under an hour'],
+      builtFor:'cafés, bakeries, salons, clinics, cleaning companies and small retailers.',
+      more:['Google Sheets','Telegram']}
   ];
 
   // Websites and pages open the live site. Fields: t, u (shown), href (link + screenshot), tool, d
@@ -286,11 +325,15 @@
   // modal for automations
   const M=document.getElementById('modal'),$=id=>document.getElementById(id);let last;
   // the pop-up shows either an image or a video
-  const asVideo=on=>{$('m-img').style.display=on?'none':'';$('m-vid').style.display=on?'':'none'};
+  const asVideo=on=>{$('m-img').onload=null;$('m-img').parentElement.classList.remove('scroll');$('m-img').style.display=on?'none':'';$('m-vid').style.display=on?'':'none'};
   const open=i=>{const a=automations[i];last=document.activeElement;asVideo(false);
     $('m-img').src=a.img;$('m-img').alt=a.tool+' workflow: '+a.t;$('m-desc').style.display='';
-    $('m-pills').innerHTML=[a.tool,...a.more].map(pill).join('')+(a.facts?flag:'');
-    $('m-title').textContent=a.t;$('m-desc').textContent=a.full;
+    $('m-pills').innerHTML=[a.tool,...a.more].map(pill).join('')+(a.tags||[]).map(x=>'<span class="pill txt">'+x+'</span>').join('')+(a.facts?flag:'');
+    // tall workflows keep their width and scroll inside the image area instead of shrinking to fit
+    const mi=$('m-img'),box=mi.parentElement;box.classList.remove('scroll');box.scrollTop=0;
+    mi.onload=a.img.includes('ghl-card-')?()=>box.classList.toggle('scroll',mi.naturalHeight>mi.naturalWidth*1.2):null;
+    $('m-title').textContent=a.t;$('m-desc').innerHTML=a.full.replace(/`([^`]+)`/g,'<code>$1</code>');
+    $('m-extra').innerHTML=(a.features?'<h4>Key features</h4><ul>'+a.features.map(f=>'<li>'+f+'</li>').join('')+'</ul>':'')+(a.builtFor?'<p><b>Built for:</b> '+a.builtFor+'</p>':'');
     $('m-facts').innerHTML=a.facts?a.facts.map(([x,y])=>'<span><b>'+x+'</b> '+y+'</span>').join(''):'';
     M.classList.add('show');document.body.classList.add('lock');M.querySelector('.x').focus()};
   const openGfx=i=>{const g=graphics[i];last=document.activeElement;asVideo(false);
@@ -305,7 +348,7 @@
     $('m-title').textContent=v.t+(v.client?' · '+v.client:'');
     $('m-facts').innerHTML='';$('m-desc').textContent=v.d||'';$('m-desc').style.display=v.d?'':'none';
     M.classList.add('show');document.body.classList.add('lock');p.play().catch(()=>{});M.querySelector('.x').focus()};
-  const close=()=>{const p=$('m-vid');p.pause();p.removeAttribute('src');p.load();
+  const close=()=>{const p=$('m-vid');p.pause();p.removeAttribute('src');p.load();$('m-extra').innerHTML='';
     M.classList.remove('show');document.body.classList.remove('lock');last&&last.focus()};
   G.addEventListener('click',e=>{const t=e.target.closest('[data-auto]'),g=e.target.closest('[data-gfx]'),v=e.target.closest('[data-vid]');
     if(t)open(+t.dataset.auto);else if(g)openGfx(+g.dataset.gfx);else if(v)openVid(+v.dataset.vid)});
